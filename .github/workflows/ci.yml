@@ -37,6 +37,30 @@ jobs:
           moonup --version
           moon version
 
+  test-moonbit-version-resolution:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project-moonbit-version: ['', 'nightly']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Configure project MoonBit version
+        if: matrix.project-moonbit-version != ''
+        run: printf '%s\n' '${{ matrix.project-moonbit-version }}' > moonbit-version
+
+      - name: Setup Moonup
+        uses: ./
+
+      - name: Verify installation
+        run: |
+          moonup --version
+          moon version
+
   test-mooncakes-credentials:
     runs-on: ubuntu-latest
     steps:
