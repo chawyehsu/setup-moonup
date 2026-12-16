@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.1](https://github.com/chawyehsu/setup-moonup/compare/v2.1.0...v2.1.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* fallback to project `moonbit-version` file when input is omitted ([8375713](https://github.com/chawyehsu/setup-moonup/commit/8375713189e1807b987bae0c762cac99e87da0ae))
+
 ## [2.1.0](https://github.com/chawyehsu/setup-moonup/compare/v2.0.0...v2.1.0) (2026-08-08)
 
 
