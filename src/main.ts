@@ -119,12 +119,26 @@ function buildMoonupDownloadUrl(version: string): string {
   return `https://github.com/chawyehsu/moonup/releases/download/v${version}/${fileName}`
 }
 
-function getMoonBitVersion(): string | undefined {
-  let version = core.getInput('moonbit-version')
-  if (version === '') {
-    version = 'latest'
+async function getMoonBitVersion(): Promise<string | undefined> {
+  const version = core.getInput('moonbit-version').trim()
+  if (version !== '') {
+    return version
   }
-  return version
+
+  const projectRoot = process.env.GITHUB_WORKSPACE || process.cwd()
+  const moonbitVersionPath = path.join(projectRoot, 'moonbit-version')
+  try {
+    const stats = await lstat(moonbitVersionPath)
+    if (stats.isFile()) {
+      return undefined
+    }
+  } catch (error: unknown) {
+    if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) {
+      throw error
+    }
+  }
+
+  return 'latest'
 }
 
 function getPinnedMoonupVersion(): string | undefined {
@@ -198,7 +212,7 @@ async function run() {
   // Setup MoonBit
   core.startGroup('Download and install MoonBit')
   try {
-    const moonbitVersion = getMoonBitVersion()
+    const moonbitVersion = await getMoonBitVersion()
     const args = ['install']
     if (moonbitVersion) {
       args.push(moonbitVersion)

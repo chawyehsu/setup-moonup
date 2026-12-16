@@ -19,7 +19,7 @@
     version: 0.5.0
 - run: moonup -V
 
-# pin a version of MoonBit, or you may use `moonup pin <version>` in a project in advance
+# install a specific MoonBit version
 - uses: chawyehsu/setup-moonup@v2
   with:
     moonbit-version: latest # optional
@@ -34,6 +34,8 @@
 ```
 
 When `version` is omitted, the action resolves and installs the latest moonup release from GitHub.
+
+When `moonbit-version` is omitted, `moonup install` uses the MoonBit version declared in the project repo's `moonbit-version` file. If that file is absent, `latest` is used.
 
 Provide `mooncakes-username` and `mooncakes-token` together to temporarily configure Mooncakes credentials for the job. The action restores existing credentials, or removes the credentials it created, in its post-step.
 

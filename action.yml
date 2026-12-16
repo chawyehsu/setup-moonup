@@ -10,7 +10,7 @@ inputs:
     required: false
     default: ''
   moonbit-version:
-    description: 'The version of MoonBit to install. (e.g. "latest", "0.1.20240730+95b619bc2")'
+    description: 'Optional. The version of MoonBit to install. (e.g. "latest", "0.1.20240730+95b619bc2")'
     required: false
   token:
     description: 'GitHub token for API requests. Defaults to github.token.'
